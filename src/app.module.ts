@@ -1,4 +1,5 @@
 import { AppController } from './app.controller';
+import { databaseConnection } from './config/database.config';
 import { AppService } from './app.service';
 import { SampleModule } from './sample/sample.module';
 import { Sample } from './sample/entity/sample.entity';
@@ -98,8 +99,7 @@ import { ApiKeyAuthGuard } from './auth/guards/api-key-auth.guard';
 
     TypeOrmModule.forRoot({
       type: 'mysql',
-      socketPath: process.env.SOCKET_PATH,
-      port: Number(process.env.DATABASE_PORT),
+      ...databaseConnection(),
       username: process.env.DATABASE_USER,
       password: process.env.DATABASE_PASSWORD,
       database: process.env.DATABASE_NAME,
