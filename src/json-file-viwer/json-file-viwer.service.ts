@@ -1,21 +1,19 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class JsonFileViwerService {
   public selectJson(name: string): any {
     const fs = require('fs');
-    let parsedJsonData = 'json';
-
+    let data: string;
     try {
-      const data = fs.readFileSync('./json-files/' + name + '.json', 'utf8');
-
-      const jsonData = JSON.parse(data);
-
-      parsedJsonData = jsonData;
-
-      return parsedJsonData;
+      data = fs.readFileSync('./json-files/' + name + '.json', 'utf8');
     } catch (error) {
-      return error;
+      // Don't send the fs error: it carries the server-side path.
+      if (error?.code === 'ENOENT') {
+        throw new NotFoundException('File not found');
+      }
+      throw error;
     }
+    return JSON.parse(data);
   }
 }

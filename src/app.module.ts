@@ -10,7 +10,8 @@ import { IcatTpm2020Controller } from './calculation/icat-tpm-2020/icat-tpm-2020
 import { IcatTpm2020Service } from './calculation/icat-tpm-2020/icat-tpm-2020.service';
 import { IcatTpm2020Module } from './calculation/icat-tpm-2020/icat-tpm-2020.module';
 import { Module } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { AllExceptionsFilter } from './shared/all-exceptions.filter';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProjectionService } from './calculation/projection/projection.service';
 import { ProjectionController } from './calculation/projection/projection.controller';
@@ -165,6 +166,7 @@ import { ApiKeyAuthGuard } from './auth/guards/api-key-auth.guard';
     MethodologyDataController,
   ],
   providers: [
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_GUARD, useClass: ApiKeyAuthGuard },
     AppService,
     JicaTcmMsPV3Service,
